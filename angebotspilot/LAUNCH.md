@@ -1,33 +1,53 @@
-# Launch checklist
+# Start und Veröffentlichung
 
-## Publish the free prototype
+## Öffentliche App
 
-1. Open the repository settings on GitHub.
-2. Open **Pages**.
-3. Under **Build and deployment**, set **Source** to **GitHub Actions**.
-4. Open the **Actions** tab and select **Deploy AngebotsPilot**.
-5. If the workflow has not started automatically, choose **Run workflow** and select branch `angebotspilot-mvp`.
-6. When the run succeeds, the public app address should be:
-   `https://skainet045-code.github.io/random-network/`
+AngebotsPilot wird über GitHub Pages aus dem Branch `main` veröffentlicht:
 
-The first deployment may take a few minutes. The app is static; it does not need a server or API key.
+https://skainet045-code.github.io/random-network/
 
-## Find the first testers without paying for ads
+Der erfolgreiche Pages-Lauf vom 9. Dezember 2026:
+https://github.com/skainet045-code/random-network/actions/runs/48215936292
 
-- Make a short list of 10 publicly listed local trade businesses.
-- Contact them individually and politely; do not mass-message or scrape personal data.
-- Explain that the prototype is free and ask for five minutes of feedback.
-- Never upload real customer information during testing.
-- Ask what feature would save them time and whether they would pay for that improvement.
+Wenn die Seite nicht lädt, zuerst im Repository unter **Actions** den neuesten Lauf von **Deploy AngebotsPilot** prüfen. Die Workflow-Ausführung war erfolgreich; die öffentliche Seite sollte zusätzlich im Browser geöffnet und manuell getestet werden.
 
-## A realistic first offer
+## Lokal starten
 
-After a business has tested the free tool, you can offer a one-time customization service (company details, standard work items, layout and instructions). Agree on the price and scope first. Do not claim that the generated document is legally or tax compliant.
+1. Repository herunterladen oder klonen.
+2. Den Ordner `angebotspilot` öffnen.
+3. `index.html` in einem aktuellen Browser öffnen.
 
-## Be honest about the current state
+Für Offline- und Service-Worker-Tests einen lokalen statischen Webserver oder die veröffentlichte Pages-Adresse verwenden; `file://` unterstützt Service Worker nicht zuverlässig.
 
-This is an early prototype. It has not yet been validated with paying customers, and it has no users or revenue by default. Your first milestone is feedback from real tradespeople, then one paying customer.
+## Was das MVP kann
 
-## GitHub Pages deployment
+- Angebotsentwürfe mit Absender, Kundendaten und Positionen erstellen.
+- Netto-, Mehrwertsteuer- und Bruttobeträge rechnerisch anzeigen.
+- Entwürfe lokal im Browser speichern und wieder öffnen.
+- JSON-Backups exportieren und importieren.
+- Drucken oder im Browser als PDF speichern.
+- Nach dem ersten erfolgreichen Online-Aufruf in unterstützten Browsern offline öffnen.
 
-The deployment workflow runs on pushes to `main` that change this app or its workflow. Check the repository's Actions tab for the deployment result. The public address is `https://skainet045-code.github.io/random-network/` once a deployment succeeds. Do not treat the address as live until the latest Pages deployment is green and the page opens in a browser.
+## Vor dem Einsatz mit echten Kundendaten
+
+- [ ] Datenschutzhinweise und Anforderungen für den konkreten Geschäftseinsatz prüfen.
+- [ ] Keine vertraulichen oder echten Kundendaten in frühen Tests verwenden.
+- [ ] Backups sicher aufbewahren: JSON-Backups sind nicht verschlüsselt.
+- [ ] Pflichtangaben, Steuersatz, Kleinunternehmerregelung und Vertragsbedingungen fachlich prüfen.
+- [ ] Druck/PDF, Mobilansicht, Speichern, Laden und Backup-Import anhand von `TESTING.md` testen.
+
+## Erste Nutzer finden – ohne Werbebudget
+
+1. Zehn passende Handwerksbetriebe recherchieren, die ihre geschäftlichen Kontaktdaten öffentlich angeben.
+2. Jeden Betrieb einzeln und höflich kontaktieren; keine Massen-Nachrichten und kein Scraping.
+3. Um einen kurzen Test mit Beispieldaten bitten.
+4. Rückmeldungen notieren und nur wiederholt gewünschte Verbesserungen bauen.
+5. Erst nach einem erfolgreichen Test einen klar begrenzten, einmaligen Anpassungsservice anbieten.
+
+Vorlagen und ein einfaches Feedback-Protokoll stehen in `OUTREACH.md`.
+
+## Mögliche erste Einnahme – nicht garantiert
+
+Einmalige Einrichtung eines betriebsspezifischen Angebotslayouts und neutraler Standard-Leistungspositionen. Leistungsumfang und Preis vor Beginn schriftlich vereinbaren. Keine Rechts-, Steuer- oder Compliance-Zertifizierung versprechen.
+
+AngebotsPilot hat derzeit keine bestätigten zahlenden Kunden und keine nachgewiesenen Einnahmen.
