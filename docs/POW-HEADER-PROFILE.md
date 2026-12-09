@@ -1,53 +1,75 @@
-# KRYPTON SHA-256d header profile (provisional)
+# KRYPTON SHA-256d proof-of-work profile (provisional)
 
-## Status
+## Status and scope
 
-This document describes a deterministic reference profile implemented in
-`internal/pow`. It is **not an approved production consensus specification**.
-No KRYPTON network, genesis block, difficulty schedule, peer protocol, or mining
-system is implemented by this package.
+This is a deterministic reference profile, not an approved production
+consensus specification. Its Go primitives are not yet connected to a node,
+block database, peer protocol, miner, or EVM state machine.
 
-## Header encoding
+## Header and hashing
 
-The reference header is exactly 80 bytes:
+The reference header is exactly 80 bytes: version (4), previous block hash
+(32), Merkle root (32), timestamp (4), compact target (4), nonce (4).
+Multi-byte integers are little-endian. The digest is SHA-256(SHA-256(header)).
+Raw digest bytes are interpreted as a little-endian uint256 for proof-of-work.
 
-| Offset | Size | Field | Encoding |
-|---:|---:|---|---|
-| 0 | 4 | version | signed 32-bit, little-endian |
-| 4 | 32 | previous block hash | 32 serialized bytes |
-| 36 | 32 | Merkle root | 32 serialized bytes |
-| 68 | 4 | timestamp | unsigned 32-bit, little-endian |
-| 72 | 4 | compact target (bits) | unsigned 32-bit, little-endian |
-| 76 | 4 | nonce | unsigned 32-bit, little-endian |
+## Compact targets
 
-The header digest is SHA-256(SHA-256(header bytes)). The returned digest is
-kept in raw SHA-256 byte order. For the proof-of-work integer comparison, the
-32 digest bytes are interpreted as a little-endian unsigned 256-bit integer.
+The implementation decodes and encodes Bitcoin-style compact targets.
+Targets must be positive, fit in 256 bits, and not exceed the configured
+network proof-of-work limit. The current decoder rejects negative and
+overflowing values. A stricter canonical-encoding policy still needs to be
+specified for consensus use.
 
-## Compact target
+## Difficulty adjustment proposal
 
-The reference decoder follows the Bitcoin-style compact exponent/mantissa
-representation and rejects zero, negative, overflowing, and wider-than-256-bit
-targets. A caller must also supply the network proof-of-work limit; a decoded
-target above that limit is invalid.
+The reference algorithm is a periodic retarget:
+- configurable target spacing and retarget interval;
+- preserve previous compact target between retarget boundaries;
+- at a boundary, multiply the previous target by actual elapsed window time,
+  divided by the target window duration;
+- clamp elapsed time to between one quarter and four times the target window;
+- cap the result at the network proof-of-work limit.
 
-## Test vector
+This is a proposed starting rule only. Retarget interval, timestamp source,
+boundary-height convention, genesis difficulty, and any emergency difficulty
+rule must be explicitly adopted before launch. The package does not implement
+testnet-style minimum-difficulty exceptions.
 
-The test suite includes the published Bitcoin genesis-header serialization
-and hash vector as a serialization/hash regression vector. This checks byte
-layout and SHA-256d mechanics only; it does not make KRYPTON Bitcoin-compatible
-or select Bitcoin's network parameters.
+## Chainwork and fork choice
 
-## Still undecided before consensus use
+Per-block work is floor(2^256/(target+1)). Cumulative chainwork is the sum of
+per-block work from genesis. The candidate branch with strictly greater
+cumulative work is preferred; ties retain the current tip. This primitive
+does not validate ancestry, block validity, finality, or reorganization safety.
+A full node must validate every block on the candidate branch before switching.
 
-- Whether this header layout is adopted unchanged.
-- Canonical compact-target encoding policy and exact invalid-target rules.
-- Difficulty adjustment algorithm, retarget interval, timestamp bounds and
-  median-time-past rules.
-- Chainwork accumulation and fork-choice/reorganization behavior.
-- Genesis header, network proof-of-work limit and all network constants.
-- Block body format, transaction commitment and Merkle-tree rules.
-- How EVM execution state is reverted/replayed during chain reorganizations.
+## Timestamp rules
 
-These choices require a reviewed protocol specification and cross-implementation
-test vectors before mining or block validation can be considered production-ready.
+The helper computes the median of supplied ancestor timestamps and requires a
+new block timestamp to be strictly greater. It also rejects timestamps beyond
+a configurable future drift relative to the node's adjusted clock. The exact
+ancestor window size, clock adjustment method, future-drift allowance and
+time source must be fixed in the final protocol.
+
+## Bitcoin genesis vector
+
+Tests include the Bitcoin genesis-header serialization and SHA-256d hash as a
+regression vector for byte layout and hashing only. This does not make KRYPTON
+Bitcoin-compatible or select Bitcoin's network parameters.
+
+## Still required before production consensus
+
+- approve the header and transaction/block-body formats;
+- specify canonical compact-target rules and all difficulty parameters;
+- choose genesis block, network magic, chain ID and PoW limit;
+- define median-time-past window, clock discipline and retarget edge cases;
+- implement ancestry validation, persistent cumulative work and safe reorgs;
+- specify coinbase/issuance validation and enforce the mining allocation cap;
+- define transaction format, signature rules, mempool and fee market;
+- define EVM execution, state commitments and rollback/replay on reorg;
+- build peer networking, storage, RPC, miner interface and wallet;
+- add cross-implementation vectors, fuzz/property tests, multi-node tests,
+  reproducible builds and independent security review.
+
+No mining, wallet, public testnet or mainnet is delivered by this profile.
