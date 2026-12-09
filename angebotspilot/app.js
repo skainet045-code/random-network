@@ -140,4 +140,7 @@
   $("p-date").textContent = new Date().toLocaleDateString("de-DE");
   refreshSaved();
   updatePreview();
+  if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
+    navigator.serviceWorker.register("./sw.js").catch(() => {});
+  }
 })();
