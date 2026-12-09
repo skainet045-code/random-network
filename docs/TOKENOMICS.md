@@ -39,3 +39,10 @@ Before coding consensus, explicitly specify:
 A 50,000,000 KPT maximum supply is a hard ceiling, not a guarantee that exactly 50,000,000 KPT will ever circulate. Under the simple integer-halving rule above, total scheduled issuance is 49,999,999.961 KPT if the full 5,000,000 KPT genesis allocation is created. The remaining 0.039 KPT stays unissued unless a transparent consensus rule says otherwise.
 
 No coins are issued by this document. The values remain proposed parameters until implemented, tested and reviewed.
+
+
+## Initial Go implementation
+
+The repository now includes `internal/tokenomics` with integer-only subsidy calculation, explicit height/halving boundaries, total scheduled issuance calculation, a remaining-cap helper, and unit tests. Height 0 is reserved for genesis; mined block heights begin at 1. The first era covers heights 1 through 210,000 inclusive; the next era begins at 210,001.
+
+This package is an isolated arithmetic foundation. It is not yet connected to block validation, chain state, transaction processing, or consensus. The eventual consensus implementation must enforce cumulative issuance against the mining cap using validated chain state; a helper function alone does not enforce consensus rules.
