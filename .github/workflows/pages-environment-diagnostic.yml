@@ -1,0 +1,21 @@
+name: Pages environment diagnostic
+
+on:
+  push:
+    branches:
+      - angebotspilot-mvp
+    paths:
+      - ".github/workflows/pages-environment-diagnostic.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  environment-check:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+    steps:
+      - name: Confirm Pages environment scheduling
+        run: echo "github-pages environment is available"
