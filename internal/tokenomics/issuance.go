@@ -49,3 +49,15 @@ func MiningSubsidyCapRemaining(issued uint64) uint64 {
 	}
 	return MiningAllocationCap - issued
 }
+
+// CappedMiningSubsidy returns the maximum subsidy a block may claim after
+// accounting for cumulative mining issuance. Consensus validation must pass
+// the chain's authenticated cumulative issuance; this helper does not track it.
+func CappedMiningSubsidy(height, cumulativeIssued uint64) uint64 {
+	scheduled := SubsidyAtHeight(height)
+	remaining := MiningSubsidyCapRemaining(cumulativeIssued)
+	if scheduled > remaining {
+		return remaining
+	}
+	return scheduled
+}
