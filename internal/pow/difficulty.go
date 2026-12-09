@@ -102,7 +102,7 @@ func BlockWork(bits uint32, powLimit *big.Int) (*big.Int, error) {
 	if err != nil {
 		return nil, err
 	}
-	if powLimit == nil || powLimit.Sign() <= 0 || target.Cmp(powLimit) > 0 {
+	if powLimit == nil || powLimit.Sign() <= 0 || powLimit.BitLen() > 256 || target.Cmp(powLimit) > 0 {
 		return nil, ErrTargetAboveLimit
 	}
 	numerator := new(big.Int).Lsh(big.NewInt(1), 256)
