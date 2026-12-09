@@ -31,4 +31,4 @@ Require deterministic consensus tests, integration and fuzz tests, reproducible 
 
 ## Current status
 
-Planning and scaffolding only. Tokenomics and SHA-256d header primitives have isolated unit tests, but are not connected to a functioning KRYPTON node or network. See [KRYPTON project brief](KRYPTON-PROJECT-BRIEF.md).
+Planning and scaffolding only. Tokenomics and SHA-256d reference primitives (header hashing, compact targets, periodic retarget calculation, chainwork, fork-choice comparison and timestamp checks) have isolated unit tests, but are not connected to a functioning KRYPTON node or network. See [KRYPTON project brief](KRYPTON-PROJECT-BRIEF.md).
