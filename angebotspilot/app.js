@@ -12,6 +12,11 @@
   }));
   const escapeHTML = value => String(value ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c]));
 
+  const safeNumber = (value, max = 1000000000) => {
+    const number = Number(value);
+    return Number.isFinite(number) ? Math.min(max, Math.max(0, number)) : 0;
+  };
+
   function addItem(item = {}) {
     const row = document.createElement("div");
     row.className = "item-row";
@@ -27,9 +32,10 @@
 
   function updatePreview() {
     const data = fields();
-    const vatRate = Number(data.vat || 19);
+    const requestedVat = Number(data.vat || 19);
+    const vatRate = [0, 7, 19].includes(requestedVat) ? requestedVat : 19;
     const items = readItems();
-    const net = items.reduce((sum, item) => sum + Math.max(0, Number(item.quantity) || 0) * Math.max(0, Number(item.price) || 0), 0);
+    const net = items.reduce((sum, item) => sum + safeNumber(item.quantity, 1000000) * safeNumber(item.price), 0);
     const tax = net * vatRate / 100;
     $("p-company").textContent = data.company || "Dein Betrieb";
     $("p-company-meta").textContent = [data.owner, data.companyAddress, data.email, data.phone].filter(Boolean).join(" · ") || "Deine Kontaktdaten";
@@ -45,7 +51,7 @@
     $("p-notes").textContent = data.notes || "Vielen Dank für deine Anfrage. Wir freuen uns auf die Zusammenarbeit.";
     $("p-footer").textContent = [data.company, data.email, data.phone].filter(Boolean).join(" · ") || "Dein Betrieb · Kontaktdaten";
     $("p-items").innerHTML = items.map(item => {
-      const q = Math.max(0, Number(item.quantity) || 0), p = Math.max(0, Number(item.price) || 0);
+      const q = safeNumber(item.quantity, 1000000), p = safeNumber(item.price);
       return '<div class="preview-item"><span>' + escapeHTML(item.description || "Leistung") + '</span><span>' + q.toLocaleString("de-DE") + '</span><span>' + currency.format(p) + '</span><span>' + currency.format(q * p) + '</span></div>';
     }).join("") || '<div class="preview-item"><span>Leistung</span><span>0</span><span>0,00 €</span><span>0,00 €</span></div>';
   }
@@ -71,7 +77,8 @@
     if (!list.length) { savedList.innerHTML = '<p class="muted">Noch keine gespeicherten Entwürfe.</p>'; return; }
     savedList.innerHTML = list.map((draft, index) => {
       const name = draft.fields.customer || draft.fields.offerNumber || "Unbenannter Entwurf";
-      const date = new Date(draft.updatedAt).toLocaleString("de-DE");
+      const parsedDate = new Date(draft.updatedAt);
+      const date = Number.isNaN(parsedDate.getTime()) ? "Datum unbekannt" : parsedDate.toLocaleString("de-DE");
       return '<div class="saved-entry"><div><strong>' + escapeHTML(name) + '</strong><small>' + escapeHTML(date) + '</small></div><div class="saved-entry-actions"><button class="button secondary" data-load="' + index + '">Öffnen</button><button class="button secondary" data-delete="' + index + '" aria-label="Entwurf löschen">Löschen</button></div></div>';
     }).join("");
   }
@@ -95,7 +102,7 @@
     link.href = url;
     link.download = "angebotspilot-backup-" + new Date().toISOString().slice(0, 10) + ".json";
     link.click();
-    URL.revokeObjectURL(url);
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
   function validateBackup(data) {
     if (!data || data.app !== "AngebotsPilot" || data.version !== 1 || !Array.isArray(data.drafts)) throw new Error("Ungültige Backup-Datei.");
