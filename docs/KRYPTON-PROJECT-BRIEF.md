@@ -18,13 +18,13 @@ Status: planning / repository scaffolding. This document records intended requir
 |---|---:|
 | Maximum supply | 50,000,000 KPT |
 | Proposed genesis/creator allocation | 5,000,000 KPT (10%) |
-| Mining allocation | 45,000,000 KPT (90%) |
+| Mining subsidy cap | 45,000,000 KPT (90%) |
+| Initial subsidy | 107.14285714 KPT |
 | Halving interval | 210,000 blocks |
-| Initial subsidy target | approximately 107.14285714 KPT |
 
-The initial subsidy is approximate, not an approved exact consensus constant. Before implementation, define the smallest unit, subsidy rounding at every halving, number of subsidy eras, treatment of unissued dust, and a hard invariant that cumulative mining issuance cannot exceed 45,000,000 KPT. Transaction fees are transfers from users to miners, not new issuance.
+A fixed-point arithmetic review is recorded in [TOKENOMICS.md](TOKENOMICS.md). Under an 8-decimal smallest unit and floor-halving each era, the proposed subsidy schedule emits 44,999,999.961 KPT in total mining rewards, leaving 0.039 KPT unissued. The protocol must enforce a hard 45,000,000 KPT mining cap. The remaining rounding amount should stay unissued unless a separately specified consensus rule explicitly handles it.
 
-The creator allocation is not implemented. Before genesis, decide its recipient, custody, vesting/lock schedule, disclosure and recovery policy. Never put private keys or seed phrases in this repository.
+Before implementation, define the exact halving boundary and implement all subsidy calculations with integer arithmetic only. The creator allocation is not implemented. Before genesis, decide its recipient, custody, vesting/lock schedule, disclosure and recovery policy. Never put private keys or seed phrases in this repository.
 
 ## Critical architecture decision
 
