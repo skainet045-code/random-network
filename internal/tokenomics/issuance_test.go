@@ -53,3 +53,21 @@ func TestSubsidyEventuallyReachesZero(t *testing.T) {
 		t.Fatalf("expected zero subsidy after all non-zero eras, got %d", got)
 	}
 }
+
+func TestCappedMiningSubsidy(t *testing.T) {
+	if got := CappedMiningSubsidy(1, 0); got != InitialSubsidyUnits {
+		t.Fatalf("first block subsidy = %d, want %d", got, InitialSubsidyUnits)
+	}
+	if got := CappedMiningSubsidy(1, MiningAllocationCap-7); got != 7 {
+		t.Fatalf("subsidy near cap = %d, want 7", got)
+	}
+	if got := CappedMiningSubsidy(1, MiningAllocationCap); got != 0 {
+		t.Fatalf("subsidy at cap = %d, want 0", got)
+	}
+	if got := CappedMiningSubsidy(1, MiningAllocationCap+1); got != 0 {
+		t.Fatalf("subsidy above cap = %d, want 0", got)
+	}
+	if got := CappedMiningSubsidy(0, 0); got != 0 {
+		t.Fatalf("genesis subsidy = %d, want 0", got)
+	}
+}
