@@ -1,6 +1,6 @@
 # AngebotsPilot
 
-Kostenloser deutschsprachiger Prototyp zum Erstellen einfacher Angebotsentwürfe für kleine Handwerksbetriebe.
+Kostenloser deutschsprachiger Prototyp zum Erstellen einfacher Angebotsentwürfe für kleine Handwerksbetriebe in Deutschland.
 
 ## Funktionen
 
@@ -38,8 +38,11 @@ Die Mehrwertsteuer-Auswahl ist eine einfache Rechenfunktion und keine Empfehlung
 - `TESTING.md`: manuelle Test-Checkliste.
 - `VALIDATION.md`: Plan zur Validierung mit ersten Betrieben.
 - `OUTREACH.md`: deutsche Kontaktvorlagen, Testablauf und Feedback-Protokoll.
+- `ERSTKUNDEN-ANGEBOT.md`: klar abgegrenztes einmaliges Einrichtungspaket für interessierte Betriebe.
 - `LAUNCH.md`: Veröffentlichung und Start-Checkliste.
 
 ## Kosten und mögliche Monetarisierung
 
-Die App ist statisch und kann ohne bezahltes Backend betrieben werden. Ein möglicher erster Umsatz wäre ein individuell vereinbarter, einmaliger Einrichtungsservice für Firmenkopf und Standard-Leistungspositionen. Es gibt bisher keine bestätigten zahlenden Kunden oder Einnahmen. Erst Nutzerfeedback sammeln und Zahlungsbereitschaft konkret prüfen, bevor weitere Funktionen gebaut oder Preise versprochen werden.
+Die App bleibt statisch und benötigt keinen bezahlten Server. Als erster Umsatzkanal wird ein individuell vereinbarter Einrichtungsservice getestet: Firmenkopf, bis zu 15 neutrale Leistungspositionen, ein Beispiel-Angebot, Backup und kurze Einführung. Der vorgeschlagene Einführungspreis von 49 € ist eine Hypothese und muss mit echten Interessenten validiert werden. Es gibt bisher keine bestätigten zahlenden Kunden oder Einnahmen.
+
+Kostenpflichtige Arbeit beginnt ausschließlich nach ausdrücklicher Beauftragung und schriftlicher Bestätigung des Umfangs. Vor Annahme von Zahlungen und Ausstellung von Rechnungen müssen die eigenen gewerblichen und steuerlichen Voraussetzungen geklärt sein.
