@@ -31,7 +31,7 @@ Requires Go 1.25 or newer.
 ```sh
 go test ./...
 go vet ./...
-go run ./cmd/randomd version
+go run ./cmd/kryptond version
 ```
 
 GitHub Actions runs formatting, tests and vet on pushes and pull requests.
