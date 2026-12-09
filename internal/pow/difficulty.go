@@ -2,6 +2,7 @@ package pow
 
 import (
 	"errors"
+	"math"
 	"math/big"
 	"sort"
 	"time"
@@ -32,7 +33,8 @@ func (p DifficultyParams) TargetTimespan() time.Duration {
 // time to [target/4, target*4], and caps the result at PowLimit.
 func NextWorkRequired(previousBits uint32, nextHeight uint64, actualTimespan time.Duration, p DifficultyParams) (uint32, error) {
 	if p.TargetSpacing <= 0 || p.RetargetInterval == 0 || p.PowLimit == nil ||
-		p.PowLimit.Sign() <= 0 || p.PowLimit.BitLen() > 256 {
+		p.PowLimit.Sign() <= 0 || p.PowLimit.BitLen() > 256 ||
+		p.RetargetInterval > uint64(math.MaxInt64/int64(p.TargetSpacing)) {
 		return 0, ErrInvalidDifficultyParams
 	}
 	if nextHeight == 0 {
@@ -50,6 +52,9 @@ func NextWorkRequired(previousBits uint32, nextHeight uint64, actualTimespan tim
 		return 0, err
 	}
 	targetSpan := p.TargetTimespan()
+	if targetSpan <= 0 || targetSpan > time.Duration(math.MaxInt64/4) {
+		return 0, ErrInvalidDifficultyParams
+	}
 	actual := actualTimespan
 	if actual < targetSpan/4 {
 		actual = targetSpan / 4
