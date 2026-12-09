@@ -1,8 +1,3 @@
-module github.com/random-network/random-network
+module github.com/skainet045-code/random-network
 
-go 1.27.3
-
-require (
-	github.com/cometbft/cometbft v0.40.1 // indirect
-	github.com/cosmos/cosmos-sdk v0.55.2 // indirect
-)
+go 1.25.0
