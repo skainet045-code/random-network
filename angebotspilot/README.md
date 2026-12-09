@@ -5,7 +5,7 @@ A free, German-language offer-drafting tool for small trades businesses (Handwer
 ## Features
 
 - Create a simple offer draft with business and customer details.
-- Add/remove line items and calculate net, VAT and gross totals.
+- Add/remove line items, use a small catalogue of generic service descriptions, and calculate net, VAT and gross totals.
 - Print the offer or save it as PDF using the browser's print dialog.
 - Save and reopen up to 30 drafts in the current browser.\n- Export and import a JSON backup of saved drafts.\n- Cache the app shell for offline use after the first successful visit (supported browsers).
 - No account, server, external API, analytics, or paid service required.
