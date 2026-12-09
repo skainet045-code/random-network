@@ -27,3 +27,7 @@ After a business has tested the free tool, you can offer a one-time customizatio
 ## Be honest about the current state
 
 This is an early prototype. It has not yet been validated with paying customers, and it has no users or revenue by default. Your first milestone is feedback from real tradespeople, then one paying customer.
+
+## GitHub Pages deployment
+
+The deployment workflow runs on pushes to `main` that change this app or its workflow. Check the repository's Actions tab for the deployment result. The public address is `https://skainet045-code.github.io/random-network/` once a deployment succeeds. Do not treat the address as live until the latest Pages deployment is green and the page opens in a browser.
