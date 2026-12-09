@@ -3,7 +3,7 @@ name: Deploy AngebotsPilot
 on:
   push:
     branches:
-      - angebotspilot-mvp
+      - main
     paths:
       - "angebotspilot/**"
       - ".github/workflows/angebotspilot-pages.yml"
