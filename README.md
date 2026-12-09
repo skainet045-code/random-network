@@ -15,16 +15,29 @@ KRYPTON is a planned independent Layer 1 blockchain and smart-contract platform.
 
 ## Proposed monetary parameters
 
-- Maximum supply target: 50,000,000 KPT
+- Maximum supply ceiling: 50,000,000 KPT
 - Proposed genesis allocation: 5,000,000 KPT (10%)
-- Planned mining allocation: 45,000,000 KPT (90%)
-- Initial block subsidy target: approximately 107.14285714 KPT
+- Mining subsidy cap: 45,000,000 KPT (90%)
+- Initial block subsidy: 107.14285714 KPT
 - Halving interval: 210,000 blocks
+- Smallest unit assumed by the current arithmetic module: 0.00000001 KPT
 
-The exact integer-unit subsidy schedule, rounding rules, and hard issuance cap must be specified and tested before implementation. These figures are design targets, not deployed or issued coins.
+The integer-only subsidy schedule is implemented as an isolated Go package with unit tests. Under floor-halving in smallest units, scheduled mining subsidies total 44,999,999.961 KPT; the 0.039 KPT remainder stays unissued. The hard mining cap still needs to be enforced by future block-validation and chain-state code. See [tokenomics](docs/TOKENOMICS.md).
+
+## Development
+
+Requires Go 1.25 or newer.
+
+```sh
+go test ./...
+go vet ./...
+go run ./cmd/randomd version
+```
+
+GitHub Actions runs formatting, tests and vet on pushes and pull requests.
 
 ## Current status
 
-Early planning and repository scaffolding only. There is no functioning KRYPTON node, consensus implementation, wallet, public test network, mainnet, or tradable KPT coin.
+Early development only. The repository has an initial tokenomics arithmetic package and a non-production CLI scaffold. There is no functioning KRYPTON consensus, mining, EVM, wallet, public test network, mainnet, or tradable KPT coin.
 
-See [the project brief](docs/KRYPTON-PROJECT-BRIEF.md) and [architecture status](docs/ARCHITECTURE.md).
+See the [project brief](docs/KRYPTON-PROJECT-BRIEF.md), [architecture review](docs/ARCHITECTURE-DECISION.md), and [architecture status](docs/ARCHITECTURE.md).
