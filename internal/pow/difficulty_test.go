@@ -110,3 +110,32 @@ func TestMedianTimePastAndTimestampRules(t *testing.T) {
 		t.Fatalf("expected future-time error, got %v", err)
 	}
 }
+
+func FuzzDecodeCompactTargetNeverPanics(f *testing.F) {
+	for _, seed := range []uint32{0, 0x1d00ffff, 0x207fffff, 0x1d80ffff, 0xffffffff} {
+		f.Add(seed)
+	}
+	f.Fuzz(func(t *testing.T, bits uint32) {
+		target, err := DecodeCompactTarget(bits)
+		if err != nil {
+			return
+		}
+		if target.Sign() <= 0 || target.BitLen() > 256 {
+			t.Fatalf("decoder returned invalid target for %08x: %x", bits, target)
+		}
+		encoded := EncodeCompactTarget(target)
+		roundTrip, err := DecodeCompactTarget(encoded)
+		if err != nil || roundTrip.Sign() <= 0 || roundTrip.BitLen() > 256 {
+			t.Fatalf("encoded target is invalid for %08x: bits=%08x err=%v", bits, encoded, err)
+		}
+	})
+}
+
+func TestDifficultyParamsRejectDurationOverflow(t *testing.T) {
+	p := testDifficultyParams()
+	p.TargetSpacing = time.Duration(1<<62)
+	p.RetargetInterval = 10
+	if _, err := NextWorkRequired(0x207fffff, 10, time.Hour, p); !errors.Is(err, ErrInvalidDifficultyParams) {
+		t.Fatalf("expected invalid-parameters error, got %v", err)
+	}
+}
