@@ -133,7 +133,7 @@ func FuzzDecodeCompactTargetNeverPanics(f *testing.F) {
 
 func TestDifficultyParamsRejectDurationOverflow(t *testing.T) {
 	p := testDifficultyParams()
-	p.TargetSpacing = time.Duration(1<<62)
+	p.TargetSpacing = time.Duration(1 << 62)
 	p.RetargetInterval = 10
 	if _, err := NextWorkRequired(0x207fffff, 10, time.Hour, p); !errors.Is(err, ErrInvalidDifficultyParams) {
 		t.Fatalf("expected invalid-parameters error, got %v", err)
