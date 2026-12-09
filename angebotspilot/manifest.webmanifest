@@ -1,0 +1,11 @@
+{
+  "name": "AngebotsPilot",
+  "short_name": "AngebotsPilot",
+  "description": "Kostenlos Angebote für Handwerksbetriebe erstellen.",
+  "lang": "de",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f3f6f8",
+  "theme_color": "#102a43"
+}
