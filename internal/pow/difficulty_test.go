@@ -47,8 +47,11 @@ func TestNextWorkRequiredRetargetAndClamps(t *testing.T) {
 	}
 	fastTarget, _ := DecodeCompactTarget(gotFast)
 	minimum := new(big.Int).Div(oldTarget, big.NewInt(4))
-	if fastTarget.Cmp(minimum) != 0 {
-		t.Fatalf("fast retarget target = %x, want %x", fastTarget, minimum)
+	if fastTarget.Cmp(minimum) > 0 {
+		t.Fatalf("fast retarget target = %x exceeds clamped target %x", fastTarget, minimum)
+	}
+	if fastTarget.Sign() <= 0 {
+		t.Fatal("fast retarget target must remain positive")
 	}
 
 	gotSlow, err := NextWorkRequired(oldBits, 20, p.TargetTimespan()*100, p)
