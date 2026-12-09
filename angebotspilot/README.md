@@ -1,37 +1,45 @@
 # AngebotsPilot
 
-A free, German-language offer-drafting tool for small trades businesses (Handwerk).
+Kostenloser deutschsprachiger Prototyp zum Erstellen einfacher Angebotsentwürfe für kleine Handwerksbetriebe.
 
-## Features
+## Funktionen
 
-- Create a simple offer draft with business and customer details.
-- Add/remove line items, use a small catalogue of generic service descriptions, and calculate net, VAT and gross totals.
-- Print the offer or save it as PDF using the browser's print dialog.
-- Save and reopen up to 30 drafts in the current browser.
-- Export and import a JSON backup of saved drafts.
-- Cache the app shell for offline use after the first successful visit (supported browsers).
-- No account, server, external API, analytics, or paid service required.
+- Angebotsentwurf mit Betriebs- und Kundendaten erstellen.
+- Positionen hinzufügen und entfernen; neutrale Leistungsbeschreibungen schnell übernehmen.
+- Netto-, Mehrwertsteuer- und Bruttobetrag rechnerisch anzeigen.
+- Angebot drucken oder über den Browser als PDF speichern.
+- Bis zu 30 Entwürfe im aktuellen Browser speichern und wieder öffnen.
+- JSON-Backup exportieren und importieren.
+- App-Shell nach dem ersten erfolgreichen Online-Aufruf in unterstützten Browsern offline nutzen.
+- Kein Konto, Server, externe API, Analytics oder kostenpflichtiger Dienst erforderlich.
 
-## Run locally
+## Direkt ausprobieren
 
-Open `index.html` in a modern browser. No build step or dependencies are required.
+https://skainet045-code.github.io/random-network/
 
-## Privacy
+## Lokal starten
 
-All draft data stays in the browser's local storage on the device. It is not uploaded. Anyone with access to the same browser profile may be able to view saved drafts. Exported backup files contain customer information and are not encrypted. Store them securely, use a private device, and clear drafts when appropriate. Offline support requires an initial successful visit while online.
+`angebotspilot/index.html` in einem aktuellen Browser öffnen. Es gibt keinen Build-Schritt und keine externen Abhängigkeiten.
 
-## Important limitations
+Für Service-Worker- und Offline-Tests einen lokalen statischen Webserver oder die veröffentlichte Website verwenden; Service Worker funktionieren unter `file://` nicht zuverlässig.
 
-This is an early MVP for preparing **offer drafts**, not accounting software and not a legally or tax-certified document generator. It does not validate tax treatment, mandatory legal information, consumer cancellation rights, contract terms, or industry-specific rules. Users must review every document before sending it. Do not rely on the tool as legal, tax, or accounting advice.
+## Datenschutz
 
-The VAT selector is a simple arithmetic setting, not a recommendation about which rate applies.
+Alle Angebotsentwürfe bleiben im lokalen Speicher des Browsers auf dem Gerät und werden nicht hochgeladen. Andere Personen mit Zugriff auf dasselbe Browserprofil können gespeicherte Entwürfe möglicherweise sehen. Exportierte Backups können Kundendaten enthalten und sind **nicht verschlüsselt**. Sichere Backups sorgfältig und verwende für frühe Tests ausschließlich Beispieldaten.
 
-## Roadmap
+## Wichtige Grenzen
 
-- Test with real German tradespeople and improve the workflow based on feedback.
-- Add optional company templates and reusable service catalogues.
-- Consider a paid hosted version only after validating demand and identifying a sustainable, privacy-conscious hosting model.
+Dies ist ein früher Prototyp für **Angebotsentwürfe**, keine Buchhaltungssoftware und kein rechtlich oder steuerlich zertifizierter Dokumentengenerator. Das Tool prüft weder Pflichtangaben noch steuerliche Behandlung, Widerrufsrechte, Vertragsbedingungen oder branchenspezifische Anforderungen. Prüfe jedes Dokument vor dem Versand fachlich.
 
-## Cost
+Die Mehrwertsteuer-Auswahl ist eine einfache Rechenfunktion und keine Empfehlung zum anzuwendenden Steuersatz.
 
-The app itself can be run and hosted as static files without a paid backend. A public deployment still requires enabling a static hosting provider such as GitHub Pages; availability and account limits depend on GitHub's current terms.
+## Erste Schritte
+
+- `TESTING.md`: manuelle Test-Checkliste.
+- `VALIDATION.md`: Plan zur Validierung mit ersten Betrieben.
+- `OUTREACH.md`: deutsche Kontaktvorlagen, Testablauf und Feedback-Protokoll.
+- `LAUNCH.md`: Veröffentlichung und Start-Checkliste.
+
+## Kosten und mögliche Monetarisierung
+
+Die App ist statisch und kann ohne bezahltes Backend betrieben werden. Ein möglicher erster Umsatz wäre ein individuell vereinbarter, einmaliger Einrichtungsservice für Firmenkopf und Standard-Leistungspositionen. Es gibt bisher keine bestätigten zahlenden Kunden oder Einnahmen. Erst Nutzerfeedback sammeln und Zahlungsbereitschaft konkret prüfen, bevor weitere Funktionen gebaut oder Preise versprochen werden.
