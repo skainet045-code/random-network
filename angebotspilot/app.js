@@ -51,8 +51,21 @@
   }
 
   function snapshot() { return { fields: fields(), items: readItems(), updatedAt: new Date().toISOString() }; }
-  function getSaved() { try { return JSON.parse(localStorage.getItem("angebotspilot.drafts") || "[]"); } catch { return []; } }
-  function storeSaved(list) { localStorage.setItem("angebotspilot.drafts", JSON.stringify(list)); }
+  function getSaved() {
+    try {
+      const value = JSON.parse(localStorage.getItem("angebotspilot.drafts") || "[]");
+      return Array.isArray(value) ? value.filter(draft => draft && typeof draft === "object" && draft.fields && typeof draft.fields === "object" && Array.isArray(draft.items)).slice(0, 30) : [];
+    } catch { return []; }
+  }
+  function storeSaved(list) {
+    try {
+      localStorage.setItem("angebotspilot.drafts", JSON.stringify(list.slice(0, 30)));
+      return true;
+    } catch {
+      $("save-status").textContent = "Speichern nicht möglich: Der Browserspeicher ist voll oder gesperrt. Exportiere ein Backup oder prüfe die Browser-Einstellungen.";
+      return false;
+    }
+  }
   function refreshSaved() {
     const list = getSaved();
     if (!list.length) { savedList.innerHTML = '<p class="muted">Noch keine gespeicherten Entwürfe.</p>'; return; }
@@ -108,7 +121,7 @@
       if (file.size > 2 * 1024 * 1024) throw new Error("Die Backup-Datei ist zu groß (max. 2 MB).");
       const data = JSON.parse(await file.text());
       const imported = validateBackup(data);
-      storeSaved([...imported, ...getSaved()].slice(0, 30));
+      if (!storeSaved([...imported, ...getSaved()].slice(0, 30))) return;
       refreshSaved();
       $("save-status").textContent = imported.length + " Entwürfe importiert.";
     } catch (error) {
@@ -119,12 +132,17 @@
   });
 
   $("add-item").addEventListener("click", () => addItem());
+  $("add-catalog-item").addEventListener("click", () => {
+    const description = $("service-catalog").value;
+    if (description) addItem({ description, quantity: "1", price: "" });
+  });
   $("save").addEventListener("click", () => {
     const list = getSaved();
     list.unshift(snapshot());
-    storeSaved(list.slice(0, 30));
-    $("save-status").textContent = "Entwurf auf diesem Gerät gespeichert.";
-    refreshSaved();
+    if (storeSaved(list.slice(0, 30))) {
+      $("save-status").textContent = "Entwurf auf diesem Gerät gespeichert.";
+      refreshSaved();
+    }
   });
   $("print").addEventListener("click", () => window.print());
   $("refresh-saved").addEventListener("click", refreshSaved);
@@ -132,7 +150,7 @@
     const load = event.target.closest("[data-load]");
     const del = event.target.closest("[data-delete]");
     if (load) loadDraft(getSaved()[Number(load.dataset.load)]);
-    if (del) { const list = getSaved(); list.splice(Number(del.dataset.delete), 1); storeSaved(list); refreshSaved(); }
+    if (del) { const list = getSaved(); list.splice(Number(del.dataset.delete), 1); if (storeSaved(list)) refreshSaved(); }
   });
   form.addEventListener("input", updatePreview);
   form.addEventListener("reset", () => setTimeout(() => { itemsEl.innerHTML = ""; addItem(); $("save-status").textContent = ""; updatePreview(); }, 0));
