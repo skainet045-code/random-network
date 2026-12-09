@@ -6,7 +6,7 @@ KRYPTON is planned as an independent Layer 1 using proof of work, SHA-256d ASIC-
 
 The previous RANDOM Network proposal named Cosmos SDK + CometBFT. CometBFT is a BFT validator consensus engine; it does not by itself provide Bitcoin-style SHA-256 proof-of-work. Therefore, Cosmos SDK + CometBFT is not treated as the selected KRYPTON consensus stack.
 
-A provisional reference package now defines an 80-byte Bitcoin-style header layout, SHA-256d hashing, compact-target decoding and proof-of-work comparison. This is a technical prototype only; it is not wired into consensus. See [POW-HEADER-PROFILE.md](POW-HEADER-PROFILE.md). An architecture decision record is still required before network implementation. Candidate directions:
+A provisional reference layer now defines an 80-byte Bitcoin-style header layout, SHA-256d hashing, compact-target conversion, periodic difficulty retargeting, block and cumulative chainwork, fork-choice comparison, timestamp checks, and an initial parent-context header validator. These are technical prototypes only: they do not yet validate block bodies or persistent chain state. See [POW-HEADER-PROFILE.md](POW-HEADER-PROFILE.md). An architecture decision record is still required before network implementation. Candidate directions:
 - PoW-first chain with an EVM execution layer.
 - Adaptation of an existing EVM-compatible PoW client/framework into an independent network.
 - Custom Go implementation, with the highest implementation and audit burden.
@@ -31,4 +31,4 @@ Require deterministic consensus tests, integration and fuzz tests, reproducible 
 
 ## Current status
 
-Planning and scaffolding only. Tokenomics and SHA-256d reference primitives (header hashing, compact targets, periodic retarget calculation, chainwork, fork-choice comparison and timestamp checks) have isolated unit tests, but are not connected to a functioning KRYPTON node or network. See [KRYPTON project brief](KRYPTON-PROJECT-BRIEF.md).
+Planning and scaffolding only. Tokenomics and SHA-256d reference primitives, plus an initial parent-context header validation layer, have automated tests. They are not connected to persistent chain state, block-body/transaction validation, peer networking, mining or a functioning KRYPTON node. See [KRYPTON project brief](KRYPTON-PROJECT-BRIEF.md).
