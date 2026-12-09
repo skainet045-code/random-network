@@ -1,0 +1,8 @@
+{
+  "name": "RANDOM Network",
+  "chain_id": "random-mainnet-1",
+  "denom": "urandom",
+  "display_denom": "RANDOM",
+  "status": "development",
+  "mainnet_launched": false
+}
