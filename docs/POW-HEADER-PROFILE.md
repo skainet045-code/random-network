@@ -64,7 +64,7 @@ Bitcoin-compatible or select Bitcoin's network parameters.
 - specify canonical compact-target rules and all difficulty parameters;
 - choose genesis block, network magic, chain ID and PoW limit;
 - define median-time-past window, clock discipline and retarget edge cases;
-- implement ancestry validation, persistent cumulative work and safe reorgs;
+- integrate header checks against authenticated parent context (an initial stateless integration helper now exists), then implement ancestry validation, persistent cumulative work and safe reorgs;
 - specify coinbase/issuance validation and enforce the mining allocation cap;
 - define transaction format, signature rules, mempool and fee market;
 - define EVM execution, state commitments and rollback/replay on reorg;
@@ -72,4 +72,4 @@ Bitcoin-compatible or select Bitcoin's network parameters.
 - add cross-implementation vectors, fuzz/property tests, multi-node tests,
   reproducible builds and independent security review.
 
-No mining, wallet, public testnet or mainnet is delivered by this profile.
+An initial `internal/chain` helper now checks parent linkage, expected difficulty, timestamp rules, proof of work and cumulative work against caller-supplied parent context. It does not validate block bodies or persistent chain state. No mining, wallet, public testnet or mainnet is delivered by this profile.
