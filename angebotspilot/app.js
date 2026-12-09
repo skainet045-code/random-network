@@ -17,6 +17,12 @@
     return Number.isFinite(number) ? Math.min(max, Math.max(0, number)) : 0;
   };
 
+  const formatDate = value => {
+    if (typeof value !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return "–";
+    const date = new Date(value + "T00:00:00");
+    return Number.isNaN(date.getTime()) ? "–" : date.toLocaleDateString("de-DE");
+  };
+
   function addItem(item = {}) {
     const row = document.createElement("div");
     row.className = "item-row";
@@ -43,7 +49,7 @@
     $("p-customer-address").textContent = [data.customerAddress, data.customerEmail].filter(Boolean).join(" · ") || "Kundenadresse";
     $("p-number").textContent = data.offerNumber || "ENTWURF";
     $("p-date").textContent = new Date().toLocaleDateString("de-DE");
-    $("p-valid").textContent = data.validUntil ? new Date(data.validUntil + "T00:00:00").toLocaleDateString("de-DE") : "–";
+    $("p-valid").textContent = formatDate(data.validUntil);
     $("p-vat-rate").textContent = vatRate;
     $("p-net").textContent = currency.format(net);
     $("p-tax").textContent = currency.format(tax);
