@@ -6,23 +6,27 @@ import (
 )
 
 const (
-	NetworkName = "RANDOM Network"
-	BinaryName  = "randomd"
+	networkName = "KRYPTON"
+	nativeCoin  = "KPT"
 )
 
 func main() {
-	fmt.Println("================================")
-	fmt.Println("       RANDOM NETWORK")
-	fmt.Println("================================")
-	fmt.Println("Node:", BinaryName)
-	fmt.Println("Network:", NetworkName)
-	fmt.Println("Status: application bootstrap")
-	fmt.Println("================================")
-
-	if len(os.Args) > 1 && os.Args[1] == "version" {
-		tln("RANDOM node: development build")
-
+	if len(os.Args) > 1 {
+		switch os.Args[1] {
+		case "version":
+			fmt.Println("kryptond: development scaffold (not a functioning blockchain node)")
+			return
+		case "help", "--help", "-h":
+			fmt.Println("KRYPTON node scaffold")
+			fmt.Println("Commands: help, version")
+			return
+		default:
+			fmt.Fprintf(os.Stderr, "unknown command: %s\nUse 'kryptond help'.\n", os.Args[1])
+			os.Exit(2)
+		}
 	}
 
-	fmt.Println("Cosmos SDK application integration is pending.")
+	fmt.Printf("%s (%s) — development scaffold only\n", networkName, nativeCoin)
+	fmt.Println("Consensus, mining, transaction processing, and EVM execution are not implemented.")
+	fmt.Println("Run 'kryptond help' for available scaffold commands.")
 }
