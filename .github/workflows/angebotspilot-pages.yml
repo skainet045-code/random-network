@@ -15,7 +15,7 @@ permissions:
   id-token: write
 
 concurrency:
-  group: angebotspilot-pages
+  group: angebotspilot-pages-recovery
   cancel-in-progress: true
 
 jobs:
