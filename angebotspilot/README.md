@@ -17,6 +17,14 @@ Kostenloser deutschsprachiger Prototyp zum Erstellen einfacher Angebotsentwürfe
 
 https://skainet045-code.github.io/random-network/
 
+## Als Testbetrieb mitmachen
+
+Wir suchen Handwerksbetriebe in Deutschland für einen kurzen, unverbindlichen Test (15–20 Minuten). Keine Registrierung und keine Installation erforderlich.
+
+**[Interesse anmelden oder Fragen stellen – öffentliche GitHub-Seite](https://github.com/skainet045-code/random-network/issues/8)**
+
+Bitte dort keine Kundendaten oder anderen vertraulichen Angaben veröffentlichen. Für Tests ausschließlich Beispieldaten verwenden. Kommentare auf GitHub sind öffentlich sichtbar.
+
 ## Lokal starten
 
 `angebotspilot/index.html` in einem aktuellen Browser öffnen. Es gibt keinen Build-Schritt und keine externen Abhängigkeiten.
