@@ -59,3 +59,23 @@ A candidate must demonstrate, in a reproducible prototype:
 7. A credible security-maintenance plan, upstream license review and independent audit path.
 
 No candidate is approved until the above gates and a threat model are reviewed. This ADR is not a launch or security claim.
+
+
+## Evidence from the Rootstock reference review
+
+The official Rootstock architecture documentation describes three linked pillars: Bitcoin merged mining, the PowPeg BTC/rBTC bridge, and the EVM-compatible Rootstock Virtual Machine. Its merged-mining guide confirms that miners reuse Bitcoin's double-SHA-256 work and commit Rootstock block information into Bitcoin coinbase data.
+
+References:
+- Rootstock architecture: https://dev.rootstock.io/developers/blockchain-essentials/rootstock-essentials/rootstock-architecture/
+- Rootstock merged mining: https://dev.rootstock.io/concepts/foundations/merged-mining/
+- Rootstock node source: https://github.com/rsksmart/rskj/
+
+Conclusion for KRYPTON: Rootstock is a valuable implementation reference for EVM + SHA-256d merged mining, but adopting it unchanged would not satisfy the stated requirement for an independently mined KRYPTON network. It imports Bitcoin mining participation and bridge/peg assumptions. No production base-chain candidate is approved by this review.
+
+## Next engineering experiment
+
+Build a small, isolated feasibility spike before selecting a production client:
+- Evaluate a Bitcoin-derived independent PoW base chain with an EVM execution adapter.
+- Separately inspect the RSKj consensus/execution boundary to estimate what would need replacement to remove Bitcoin merge-mining and PowPeg dependencies.
+- Compare reorganization rollback, deterministic state execution, block construction, mining-pool interfaces, and test coverage.
+- Do not copy consensus code into KRYPTON until license obligations, threat model, upstream maintenance and test vectors are reviewed.
