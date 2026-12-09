@@ -74,6 +74,50 @@
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
+  function downloadBackup() {
+    const payload = { app: "AngebotsPilot", version: 1, exportedAt: new Date().toISOString(), drafts: getSaved() };
+    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = "angebotspilot-backup-" + new Date().toISOString().slice(0, 10) + ".json";
+    link.click();
+    URL.revokeObjectURL(url);
+  }
+  function validateBackup(data) {
+    if (!data || data.app !== "AngebotsPilot" || data.version !== 1 || !Array.isArray(data.drafts)) throw new Error("Ungültige Backup-Datei.");
+    return data.drafts.slice(0, 30).filter(draft => {
+      if (!draft || typeof draft !== "object" || !draft.fields || typeof draft.fields !== "object" || !Array.isArray(draft.items)) return false;
+      if (draft.items.length > 100) return false;
+      return draft.items.every(item => item && typeof item === "object");
+    }).map(draft => ({
+      fields: Object.fromEntries(Object.entries(draft.fields).filter(([key, value]) => typeof key === "string" && typeof value === "string").slice(0, 30)),
+      items: draft.items.map(item => ({
+        description: String(item.description || "").slice(0, 500),
+        quantity: String(item.quantity ?? "1").slice(0, 30),
+        price: String(item.price || "").slice(0, 30)
+      })),
+      updatedAt: typeof draft.updatedAt === "string" ? draft.updatedAt : new Date().toISOString()
+    }));
+  }
+  $("export-backup").addEventListener("click", downloadBackup);
+  $("import-backup").addEventListener("change", async event => {
+    const file = event.target.files && event.target.files[0];
+    if (!file) return;
+    try {
+      if (file.size > 2 * 1024 * 1024) throw new Error("Die Backup-Datei ist zu groß (max. 2 MB).");
+      const data = JSON.parse(await file.text());
+      const imported = validateBackup(data);
+      storeSaved([...imported, ...getSaved()].slice(0, 30));
+      refreshSaved();
+      $("save-status").textContent = imported.length + " Entwürfe importiert.";
+    } catch (error) {
+      $("save-status").textContent = error.message || "Import fehlgeschlagen.";
+    } finally {
+      event.target.value = "";
+    }
+  });
+
   $("add-item").addEventListener("click", () => addItem());
   $("save").addEventListener("click", () => {
     const list = getSaved();
